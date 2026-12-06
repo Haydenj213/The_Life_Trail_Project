@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { IRefPhaserGame, PhaserGame } from './PhaserGame';
-import MainMenu from './MainMenu';
+import MainMenu from './pages/MainMenu';
 import GameControls from './GameControls';
-import GameOverUI from './GameOverUI';
+import GameOverUI from './pages/GameOver';
 
 type SceneKey = 'MainMenu' | 'Game' | 'GameOver';
 
