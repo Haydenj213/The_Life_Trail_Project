@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { IRefPhaserGame, PhaserGame } from './PhaserGame';
 import MainMenu from './pages/MainMenu';
+import IntroPage from './pages/IntroPage';
+import CharacterPage from './pages/CharacterPage';
 import GameControls from './GameControls';
 import GameOverUI from './pages/GameOver';
 
@@ -9,6 +11,7 @@ type SceneKey = 'MainMenu' | 'Game' | 'GameOver';
 function App()
 {
     const [activeScene, setActiveScene] = useState('MainMenu');
+    const [activeView, setActiveView] = useState<'menu' | 'intro' | 'character' | 'game' | 'gameOver'>('menu');
 
     //  References to the PhaserGame component (game and scene are exposed)
     const phaserRef = useRef<IRefPhaserGame | null>(null);
@@ -29,12 +32,40 @@ function App()
     return (
         <div id="app">
             <PhaserGame ref={phaserRef} currentActiveScene={currentScene} />
-            {activeScene === 'MainMenu' && <MainMenu onStart={() => changeScene('Game')} />}
-            {activeScene === 'Game' && <GameControls onEnd={() => changeScene('GameOver')} />}
-            {activeScene === 'GameOver' && (
+            {activeView === 'menu' && (
+                <MainMenu onStart={() => setActiveView('intro')} />
+            )}
+            {activeView === 'intro' && (
+                <IntroPage
+                    onBack={() => setActiveView('menu')}
+                    onContinue={() => setActiveView('character')}
+                />
+            )}
+            {activeView === 'character' && (
+                <CharacterPage
+                    onBack={() => setActiveView('intro')}
+                    onContinue={() => {
+                        setActiveView('game');
+                        changeScene('Game');
+                    }}
+                />
+            )}
+            {activeView === 'game' && activeScene === 'Game' && (
+                <GameControls onEnd={() => {
+                    setActiveView('gameOver');
+                    changeScene('GameOver');
+                }} />
+            )}
+            {activeView === 'gameOver' && activeScene === 'GameOver' && (
                 <GameOverUI
-                    onRestart={() => changeScene('Game')}
-                    onMainMenu={() => changeScene('MainMenu')}
+                    onRestart={() => {
+                        setActiveView('game');
+                        changeScene('Game');
+                    }}
+                    onMainMenu={() => {
+                        setActiveView('menu');
+                        changeScene('MainMenu');
+                    }}
                 />
             )}
         </div>
