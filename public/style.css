@@ -1,9 +1,8 @@
 body {
     margin: 0;
     padding: 0;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #000000; 
-    font-family: Arial, Helvetica, sans-serif;
+    color: rgba(14, 10, 10, 0.87);
+    font-family: 'Geist Pixel', sans-serif !important;
 }
 
 #app {
@@ -13,6 +12,31 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.intro-carousel,
+.intro-carousel .carousel-inner {
+    height: 100vh;
+}
+
+.intro-carousel .carousel-item {
+    height: 100vh;
+}
+
+.intro-carousel .carousel-control-prev-icon,
+.intro-carousel .carousel-control-next-icon {
+    filter: invert(1) grayscale(100);
+    opacity: 1;
+}
+
+.intro-carousel .carousel-control-prev,
+.intro-carousel .carousel-control-next {
+    z-index: 5;
+    width: 10%;
+}
+
+.intro-carousel .carousel-indicators {
+    z-index: 5;
 }
 
 .spritePosition {
@@ -29,6 +53,8 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.87);
     cursor: pointer;
     transition: all 0.3s;
+    border-radius: 4px;
+    font-family: 'Geist Pixel', sans-serif;
 
     &:hover {
         border: 1px solid #0ec3c9;
