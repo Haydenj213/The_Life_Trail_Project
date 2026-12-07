@@ -14,6 +14,31 @@ body {
     align-items: center;
 }
 
+.intro-carousel,
+.intro-carousel .carousel-inner {
+    height: 100vh;
+}
+
+.intro-carousel .carousel-item {
+    height: 100vh;
+}
+
+.intro-carousel .carousel-control-prev-icon,
+.intro-carousel .carousel-control-next-icon {
+    filter: invert(1) grayscale(100);
+    opacity: 1;
+}
+
+.intro-carousel .carousel-control-prev,
+.intro-carousel .carousel-control-next {
+    z-index: 5;
+    width: 10%;
+}
+
+.intro-carousel .carousel-indicators {
+    z-index: 5;
+}
+
 .spritePosition {
     margin: 10px 0 0 10px;
     font-size: 0.8em;
