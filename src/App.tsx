@@ -6,13 +6,14 @@ import CharacterPage from './pages/CharacterPage';
 import GameControls from './GameControls';
 import GameOverUI from './pages/GameOver';
 import MilestonePage from './pages/MilestonePage';
+import GameScenario from './pages/GameScenario';
 
 type SceneKey = 'MainMenu' | 'Game' | 'GameOver';
 
 function App()
 {
     const [activeScene, setActiveScene] = useState('MainMenu');
-    const [activeView, setActiveView] = useState<'menu' | 'intro' | 'character' | 'milestone' | 'game' | 'gameOver'>('menu');
+    const [activeView, setActiveView] = useState<'menu' | 'intro' | 'character' | 'milestone' | 'scenario' | 'game' | 'gameOver'>('menu');
 
     //  References to the PhaserGame component (game and scene are exposed)
     const phaserRef = useRef<IRefPhaserGame | null>(null);
@@ -49,10 +50,17 @@ function App()
                 />
             )}
             {activeView === 'milestone' && (
-                <MilestonePage
+                <MilestonePage onStart={() => setActiveView('scenario')} />
+            )}
+            {activeView === 'scenario' && (
+                <GameScenario
                     onStart={() => {
                         setActiveView('game');
                         changeScene('Game');
+                    }}
+                    onEnd={() => {
+                        setActiveView('gameOver');
+                        changeScene('GameOver');
                     }}
                 />
             )}
@@ -62,10 +70,10 @@ function App()
                     changeScene('GameOver');
                 }} />
             )}
-            {activeView === 'gameOver' && activeScene === 'GameOver' && (
+            {activeView === 'gameOver' && (
                 <GameOverUI
                     onRestart={() => {
-                        setActiveView('game');
+                        setActiveView('milestone');
                         changeScene('Game');
                     }}
                     onMainMenu={() => {

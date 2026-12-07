@@ -50,9 +50,6 @@ function IntroPage({ onBack, onContinue }: IntroPageProps) {
                                 Follow the trail and decide how you want to handle money at each stage of life.
                             </p>
                             <div className="d-flex gap-2">
-                                <Button variant="secondary" size="sm" onClick={onBack}>
-                                    Back
-                                </Button>
                                 <Button variant="dark" size="sm" onClick={onContinue}>
                                     Continue
                                 </Button>
