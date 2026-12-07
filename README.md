@@ -1,17 +1,6 @@
-# THE LIFE TRAIL Project - Group 34
+# THE LIFE TRAIL Project - Group 35
 
 The Life Trail is a web game that lets young people make different financial decisions after they graduate high school and the impact of those decisions throughout their journey in the game.
-
-### Versions
-
-This template has been updated for:
-
-- [Phaser 4](https://github.com/phaserjs/phaser)
-- [React 19.0.0](https://github.com/facebook/react)
-- [Vite 6.3.1](https://github.com/vitejs/vite)
-- [TypeScript 5.7.2](https://github.com/microsoft/TypeScript)
-
-![screenshot](screenshot.png)
 
 ## Requirements
 
