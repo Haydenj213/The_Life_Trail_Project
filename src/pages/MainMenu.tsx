@@ -27,8 +27,11 @@ function MainMenu({ onStart }: MainMenuProps) {
                         <h1 className="fw-bold mb-3">THE LIFE TRAIL</h1>
                         <p className="mb-0">a game about making important financial decisions in life (risk free!)</p>
                     </div>
-                    <Button variant="dark" size="lg" onClick={onStart}>
+                    <Button variant="dark" size="sm" onClick={onStart}>
                         Start Game
+                    </Button>
+                    <Button variant="secondary" size="sm" onClick={onStart}>
+                        About Us
                     </Button>
                 </Col>
             </Row>
